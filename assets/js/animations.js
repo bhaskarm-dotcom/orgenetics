@@ -71,16 +71,41 @@
     gsap.delayedCall(5, finish); // never trap the visitor behind a slow asset
   }
 
+  // Letter-by-letter variant (words stay unbroken; each letter is its own span).
+  function splitLetters(el) {
+    const chars = [];
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(' '); return; }
+            const w = document.createElement('span'); w.className = 'lw'; w.setAttribute('aria-hidden', 'true');
+            [...part].forEach((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.append(s); chars.push(s); });
+            frag.append(w);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1) walk(child);
+      });
+    };
+    walk(el);
+    return chars;
+  }
+
   function init() {
     gsap.registerPlugin(ScrollTrigger);
     root.classList.add('anim-ready');
 
     /* ---------- split headings (hero is timed separately) ---------- */
     const splits = $$('[data-split]').map((el) => {
-      const words = splitWords(el);
-      gsap.set(words, { yPercent: 112 });
+      const letters = el.dataset.split === 'letters';
+      const words = letters ? splitLetters(el) : splitWords(el);
+      if (letters) gsap.set(words, { opacity: 0, y: 14, scale: 0.9, filter: 'blur(8px)' });
+      else gsap.set(words, { yPercent: 112 });
       el.classList.add('is-split');
-      return { el, words, hero: el.dataset.split === 'hero' };
+      return { el, words, letters, hero: el.dataset.split === 'hero' };
     });
 
     /* ---------- page load: curtain → header → hero ---------- */
@@ -112,10 +137,13 @@
     }
 
     /* ---------- scroll reveals ---------- */
-    splits.filter((s) => !s.hero).forEach(({ el, words }) => {
+    splits.filter((s) => !s.hero).forEach(({ el, words, letters }) => {
       ScrollTrigger.create({
         trigger: el, start: 'top 86%', once: true,
-        onEnter: () => gsap.to(words, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.05 }),
+        onEnter: () => (letters
+          // scattered letter fade-in, like the Rainforest reference
+          ? gsap.to(words, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.6, ease: 'power2.out', stagger: { amount: 0.6, from: 'random' }, onComplete() { gsap.set(words, { clearProps: 'filter,transform' }); } })
+          : gsap.to(words, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.05 })),
       });
     });
 

@@ -237,6 +237,8 @@ em { font-style: normal; color: var(--c-green); }
 /* Words used by the heading splitter */
 .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .word__in { display: inline-block; }
+.lw { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; will-change: opacity, transform, filter; }
 
 /* Story */
 .story { background: var(--c-white); }
