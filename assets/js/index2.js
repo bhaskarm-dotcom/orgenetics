@@ -58,11 +58,11 @@
   /* ---------- animation guards ---------- */
   const fail = () => root.classList.add('no-gsap');
   setTimeout(() => { if (!root.classList.contains('anim-ready')) fail(); }, 4000);
-  if (!window.gsap) return fail();
+  if (!window.gsap || !window.ScrollTrigger) return fail();
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const { gsap } = window;
 
-  const done = (els) => gsap.utils.toArray(els).forEach((el) => { el.classList.add('is-done'); gsap.set(el, { clearProps: 'opacity,transform,visibility' }); });
+  const done = (els) => gsap.utils.toArray(els).forEach((el) => { el.classList.add('is-done'); gsap.set(el, { clearProps: 'opacity,transform,visibility,clipPath' }); });
 
   function splitLetters(el) {
     const chars = [];
@@ -133,5 +133,64 @@
         movers.forEach((m) => { m.x(nx * m.k * -2.2); m.y(ny * m.k * -1.4); });
       }, { passive: true });
     }
+    sections();
   } catch (err) { console.error('[index2] falling back to static', err); fail(); }
+
+  /* ---------- sections 2 + 3: scroll-driven reveals ---------- */
+  function sections() {
+    const { ScrollTrigger } = window;
+    gsap.registerPlugin(ScrollTrigger);
+
+    // section titles: scattered letter reveal when they scroll into view
+    $$('[data-split="sec"]').forEach((t) => {
+      const l = splitLetters(t);
+      gsap.set(l, { opacity: 0, y: 16, scale: 0.9, filter: 'blur(9px)' });
+      t.classList.add('is-split');
+      ScrollTrigger.create({
+        trigger: t, start: 'top 86%', once: true,
+        onEnter: () => gsap.to(l, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.7, ease: 'power2.out', stagger: { amount: 0.9, from: 'random' }, onComplete: () => gsap.set(l, { clearProps: 'filter,transform' }) }),
+      });
+    });
+
+    ScrollTrigger.batch('[data-reveal]', {
+      start: 'top 90%', once: true,
+      onEnter: (batch) => gsap.fromTo(batch, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, overwrite: true, onComplete() { done(batch); } }),
+    });
+
+    $$('[data-mask]').forEach((el) => ScrollTrigger.create({
+      trigger: el, start: 'top 85%', once: true,
+      onEnter: () => gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'power4.inOut', onComplete: () => done(el) }),
+    }));
+
+    // depth: background and panel images drift slower than the page
+    $$('.sec__bgimg').forEach((img) => gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.sec'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    $$('.chap__img').forEach((img) => gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.closest('.chap'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+    // chapter artwork wipes in like a curtain (left chapter from the left, right chapter from the right) while the image settles
+    $$('[data-wipe]').forEach((el) => {
+      const from = el.dataset.wipe === 'l' ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)', img = $('.chap__img', el);
+      ScrollTrigger.create({
+        trigger: el, start: 'top 72%', once: true,
+        onEnter: () => {
+          gsap.fromTo(el, { clipPath: from }, { clipPath: 'inset(0 0% 0 0%)', duration: 1.5, ease: 'power4.inOut', onComplete: () => done(el) });
+          gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 2.2, ease: 'power3.out' });
+        },
+      });
+    });
+
+    // verified figures only (12 areas of functionality, 7 certification marks)
+    $$('[data-count]').forEach((el) => {
+      const target = +el.dataset.count, st = { v: 0 };
+      el.textContent = '0';
+      ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.to(st, { v: target, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(st.v); } }) });
+    });
+
+    // seed-to-warehouse line fills as you scroll; dots light up as it passes
+    const journey = $('[data-journey]');
+    if (journey) {
+      const steps = $$('.sec-journey__step', journey), marks = [0.01, 0.34, 0.67];
+      gsap.to('[data-journey-fill]', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: journey, start: 'top 80%', end: 'bottom 50%', scrub: 0.4, onUpdate: (self) => steps.forEach((s, i) => s.classList.toggle('is-on', self.progress >= marks[i])) } });
+    }
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+  }
 })();
