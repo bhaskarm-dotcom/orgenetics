@@ -147,46 +147,9 @@ html:not(.js) .sec-journey__line i, html.no-gsap .sec-journey__line i { transfor
 }
 @media (prefers-reduced-motion: reduce) { .sec-play__btn { transition-duration: 0.01ms; } }
 
-/* ---------- supply-chain chapters: full-bleed, curtain-wipe artwork, big numerals ---------- */
-.sec-supply { padding-bottom: 0; }
-.chap { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
-.chap__bg { position: absolute; inset: 0; z-index: -2; background: var(--c-forest); }
-.chap__img { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; max-width: none; object-fit: cover; object-position: 50% 50%; }
-.chap__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(10 32 26 / 0.95) 0%, rgb(10 32 26 / 0.7) 45%, rgb(10 32 26 / 0.1) 80%); }
-.chap__inner { padding-block: clamp(3rem, 8vw, 6rem); }
-.chap__num { position: absolute; left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); top: clamp(5.5rem, 9vw, 8rem); font-family: var(--ff-head); font-weight: 800; font-size: clamp(6rem, 20vw, 17rem); line-height: 0.85; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px rgb(188 208 37 / 0.85); pointer-events: none; }
-.chap__text { position: relative; max-width: 34rem; display: grid; gap: 1.1rem; justify-items: start; }
-.chap__icon { height: 56px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
-.chap__title { color: #fff; font-weight: 800; text-transform: uppercase; font-size: clamp(1.9rem, 3.4vw + 0.6rem, 4rem); line-height: 1.04; letter-spacing: -0.01em; }
-.chap__text p { color: rgb(255 255 255 / 0.93); font-size: clamp(1rem, 0.4vw + 0.95rem, 1.2rem); line-height: 1.7; }
-@media (min-width: 992px) {
-  .chap__shade { background: linear-gradient(90deg, rgb(10 32 26 / 0.94) 0%, rgb(10 32 26 / 0.72) 34%, rgb(10 32 26 / 0.08) 66%); }
-  .chap--r .chap__shade { background: linear-gradient(270deg, rgb(10 32 26 / 0.94) 0%, rgb(10 32 26 / 0.72) 34%, rgb(10 32 26 / 0.08) 66%); }
-  .chap--r .chap__text { margin-left: auto; }
-  .chap--r .chap__num { left: auto; right: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
-}
 @media (prefers-reduced-motion: no-preference) {
   html.js:not(.no-gsap) [data-wipe="l"]:not(.is-done) { clip-path: inset(0 100% 0 0); }
   html.js:not(.no-gsap) [data-wipe="r"]:not(.is-done) { clip-path: inset(0 0 0 100%); }
-}
-
-/* desktop: show each illustration in FULL (as in index.html) on the side opposite the text, fading softly into the dark chapter.
-   Text position and styles are untouched. */
-@media (min-width: 992px) {
-  .chap__bg {
-    inset: auto 0 auto auto; top: 50%; margin-top: -17.4375%;      /* centre a 62%-wide 16:9 box vertically (margin % = % of width) */
-    width: 62%; height: auto; aspect-ratio: 16 / 9; background: transparent;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 18%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-    -webkit-mask-composite: source-in; mask-composite: intersect;
-  }
-  .chap--r .chap__bg {
-    inset: auto auto auto 0; top: 50%;
-    -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 18%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(270deg, transparent 0, #000 18%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-  }
-  .chap__img { top: -3%; height: 106%; }
-  .chap__shade { display: none; }   /* the picture already fades into the dark chapter; no extra dimming over it */
 }
 
 /* ==========================================================================
@@ -288,3 +251,47 @@ html:not(.js) .sec-journey__line i, html.no-gsap .sec-journey__line i { transfor
 /* MENU button stays legible over light sections (inverts against the page), normal when the menu is open */
 .bn-menu-btn { mix-blend-mode: difference; }
 .bn-menu-btn[aria-expanded="true"] { mix-blend-mode: normal; }
+
+/* footer: compact multi-column layout (index2 does not load responsive.css) */
+.footer { padding: clamp(2.5rem, 5vw, 4rem) 0 1.25rem; }
+.footer__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; align-items: start; }
+.footer__brand { grid-column: 1 / -1; display: grid; gap: 1rem; max-width: 44rem; }
+.footer__logo { margin-bottom: 0.2rem; justify-self: start; }
+.footer__brand p { margin: 0; max-width: 46ch; }
+.footer__col:nth-of-type(3) { grid-column: 1 / -1; }
+.footer__legal { margin-top: clamp(1.8rem, 3vw, 2.5rem); padding-top: 1.1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; }
+.footer__legal p { margin: 0; }
+@media (min-width: 768px) {
+  .footer__grid { grid-template-columns: 1.3fr 1fr 1fr; }
+  .footer__brand { grid-column: auto; }
+  .footer__col:nth-of-type(3) { grid-column: 1 / -1; padding-top: 1.4rem; border-top: 1px solid rgb(247 245 237 / 0.14); }
+  .footer__cols { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1100px) {
+  .footer__grid { grid-template-columns: 1.35fr 1fr 1fr 1.5fr; gap: 2rem clamp(2rem, 4vw, 4rem); }
+  .footer__col:nth-of-type(3) { grid-column: auto; padding-top: 0; border-top: 0; }
+  .footer__cols { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- supply-chain chapters: full-bleed, curtain-wipe artwork, big numerals ---------- */
+.sec-supply { padding-bottom: 0; }
+.chap { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.chap__bg { position: absolute; inset: 0; z-index: -2; background: var(--c-forest); }
+.chap__img { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+.chap__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(10 32 26 / 0.95) 0%, rgb(10 32 26 / 0.7) 45%, rgb(10 32 26 / 0.1) 80%); }
+.chap__inner { padding-block: clamp(3rem, 8vw, 6rem); }
+.chap__num { position: absolute; left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); top: clamp(5.5rem, 9vw, 8rem); font-family: var(--ff-head); font-weight: 800; font-size: clamp(6rem, 20vw, 17rem); line-height: 0.85; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px rgb(188 208 37 / 0.85); pointer-events: none; }
+.chap__text { position: relative; max-width: 34rem; display: grid; gap: 1.1rem; justify-items: start; }
+.chap__icon { height: 56px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
+.chap__title { color: #fff; font-weight: 800; text-transform: uppercase; font-size: clamp(1.9rem, 3.4vw + 0.6rem, 4rem); line-height: 1.04; letter-spacing: -0.01em; }
+.chap__text p { color: rgb(255 255 255 / 0.93); font-size: clamp(1rem, 0.4vw + 0.95rem, 1.2rem); line-height: 1.7; }
+@media (min-width: 992px) {
+  .chap__shade { background: linear-gradient(90deg, rgb(10 32 26 / 0.94) 0%, rgb(10 32 26 / 0.72) 34%, rgb(10 32 26 / 0.08) 66%); }
+  .chap--r .chap__shade { background: linear-gradient(270deg, rgb(10 32 26 / 0.94) 0%, rgb(10 32 26 / 0.72) 34%, rgb(10 32 26 / 0.08) 66%); }
+  .chap--r .chap__text { margin-left: auto; }
+  .chap--r .chap__num { left: auto; right: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.no-gsap) [data-wipe="l"]:not(.is-done) { clip-path: inset(0 100% 0 0); }
+  html.js:not(.no-gsap) [data-wipe="r"]:not(.is-done) { clip-path: inset(0 0 0 100%); }
+}
