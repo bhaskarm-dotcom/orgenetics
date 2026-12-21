@@ -4,6 +4,11 @@ A premium, nature-inspired redesign of the [Orgenetics](https://www.orgenetics.c
 
 Scope: **homepage only**. Links to inner pages point to the existing orgenetics.com site until those pages are redesigned.
 
+## Pages
+
+- `index.html` — the Phase 1 homepage (production direction).
+- `index2.html` — **immersive banner concept**: full-screen layered scene (`assets/css/index2.css`, `assets/js/index2.js`) with a letter-by-letter title, pointer parallax and a full-screen carousel menu opened from the circular MENU button. Marked `noindex`; it does not modify `index.html`.
+
 ## Run locally
 
 No build step. Serve the folder over HTTP (opening `index.html` directly also works, but a server matches production):

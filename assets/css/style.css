@@ -102,7 +102,7 @@ em { font-style: normal; color: var(--c-green); }
 .eyebrow::before { content: ""; width: 2rem; height: 2px; background: currentColor; border-radius: 2px; }
 .eyebrow--light { color: var(--c-lime); }
 
-.display { font-size: var(--fs-display); line-height: 1; letter-spacing: -0.035em; }
+.display { font-size: var(--fs-display); line-height: 1.04; letter-spacing: -0.035em; }
 .display--md { font-size: var(--fs-display-md); line-height: 1.04; }
 .h2 { font-size: var(--fs-h2); }
 .lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--c-ink); }

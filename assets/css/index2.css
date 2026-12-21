@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Orgenetics — full-screen immersive banner (concept page: banner.html)
+   Builds on style.css tokens/components. Mobile-first.
+   ========================================================================== */
+.bn-page { background: #0F2A22; }
+
+.stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #0F2A22; transition: transform 1s var(--ease), opacity 0.8s var(--ease), border-radius 0.8s var(--ease); transform-origin: 50% 50%; }
+.bn { position: relative; min-height: 100svh; overflow: hidden; display: grid; place-items: center; color: #fff; isolation: isolate; }
+
+/* ---------- scene (layered parallax) ---------- */
+.bn-scene { position: absolute; inset: 0; z-index: 0; }
+.bn-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #244F47 0%, #4E8272 36%, #A9C79A 66%, #F4DDA6 100%); }
+.bn-photo { position: absolute; inset: 0; overflow: hidden; animation: bn-kb 28s ease-in-out infinite alternate; }
+.bn-photo__img { position: absolute; left: -4%; top: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; object-position: 50% 55%; filter: brightness(0.9) saturate(1.05); will-change: transform; }
+@keyframes bn-kb { from { transform: scale(1); } to { transform: scale(1.07); } }
+.bn-layer { position: absolute; left: -4%; width: 108%; max-width: none; bottom: 0; height: 100%; will-change: transform; }
+.bn-mist { position: absolute; left: -30%; width: 160%; height: 24%; filter: blur(28px); background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.4) 25%, transparent 50%, rgb(255 255 255 / 0.3) 75%, transparent 100%); animation: bn-mist 46s linear infinite alternate; pointer-events: none; }
+.bn-mist--a { top: 46%; }
+.bn-mist--b { top: 62%; animation-duration: 62s; animation-direction: alternate-reverse; opacity: 0.8; }
+.bn-cut { --b: 2px; position: absolute; height: auto; pointer-events: none; will-change: transform;
+  /* match the photo: depth-of-field blur, warm sunlit grade, soft low-contrast shadow (no studio look) */
+  filter: blur(var(--b)) saturate(0.98) brightness(0.96) drop-shadow(0 14px 22px rgb(25 30 10 / 0.28)); }
+.bn-cut--kiwi, .bn-cut--aronia { --b: 2.5px; }   /* nearest = most out of focus, like the photo's foreground leaves */
+.bn-cut--tulsi { --b: 3.5px; }
+.bn-cut--neem { top: -5%; right: -5%; width: clamp(220px, 34vw, 560px); rotate: 4deg; }
+.bn-cut--tulsi { top: -7%; left: -9%; width: clamp(170px, 24vw, 400px); scale: -1 1; rotate: 14deg; }
+.bn-cut--aronia { bottom: 4%; right: -3%; width: clamp(150px, 22vw, 350px); rotate: -6deg; }
+.bn-cut--kiwi { bottom: 3%; left: -4%; width: clamp(170px, 26vw, 420px); rotate: 5deg; }
+.bn-scrim { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 72% 54% at 50% 46%, rgb(10 32 26 / 0.66), transparent 74%), linear-gradient(to top, rgb(15 42 34 / 0.5), transparent 28%); }
+
+.bird { animation: bn-fly 40s linear infinite; }
+.b2 { animation-duration: 52s; } .b3 { animation-duration: 46s; }
+.wing { transform-box: fill-box; transform-origin: center; animation: bn-flap 0.5s ease-in-out infinite; }
+
+/* ---------- content ---------- */
+.bn-content { position: relative; z-index: 2; width: 100%; max-width: 1180px; padding: 7rem 1.25rem 8rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.bn-eyebrow { font-family: var(--ff-head); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-lime); text-shadow: 0 1px 14px rgb(10 32 26 / 0.85), 0 0 2px rgb(10 32 26 / 0.6); }
+.bn-title { color: #fff; font-weight: 800; text-transform: uppercase; font-size: clamp(1.85rem, 4.4vw + 0.3rem, 4.6rem); line-height: 1.05; letter-spacing: -0.01em; max-width: 19em; text-shadow: 0 2px 32px rgb(15 42 34 / 0.45); }
+.bn-lead { font-size: clamp(1.05rem, 0.6vw + 0.95rem, 1.4rem); font-weight: 500; color: rgb(255 255 255 / 0.94); text-shadow: 0 1px 18px rgb(15 42 34 / 0.5); }
+.bn-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-top: 0.6rem; }
+.btn--light { --btn-bg: rgb(10 32 26 / 0.38); --btn-fg: #fff; --btn-sweep: #fff; --btn-fg-hover: var(--c-forest); border-color: rgb(255 255 255 / 0.85); }
+
+/* ---------- chrome ---------- */
+.bn-menu-btn { position: fixed; z-index: 130; top: 1.25rem; left: 1.25rem; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 1.5px solid rgb(255 255 255 / 0.75); background: rgb(15 42 34 / 0.2); transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease); }
+.bn-menu-btn:hover, .bn-menu-btn:focus-visible, .bn-menu-btn[aria-expanded="true"] { background: #fff; color: var(--c-forest); }
+.bn-menu-btn__label { font-family: var(--ff-head); font-weight: 800; font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.bn-logo { position: absolute; z-index: 3; bottom: 1.5rem; left: 0; right: 0; margin-inline: auto; width: max-content; background: var(--c-cream); padding: 0.55rem 1rem; border-radius: 14px; }
+.bn-logo img { height: 40px; width: auto; }
+.bn-down { position: absolute; z-index: 3; right: 1.25rem; bottom: 1.5rem; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 1.5px solid rgb(255 255 255 / 0.75); background: rgb(15 42 34 / 0.2); transition: background-color 0.35s var(--ease), color 0.35s var(--ease); }
+.bn-down svg { animation: bn-bob 2.2s ease-in-out infinite; }
+.bn-down:hover, .bn-down:focus-visible { background: #fff; color: var(--c-forest); }
+
+/* full-screen menu: banner zooms out + dims, dark overlay with a vertical item carousel */
+.is-menu .stage { transform: scale(0.7); opacity: 0.22; border-radius: 28px; }
+.bn-menu { position: fixed; inset: 0; z-index: 120; display: grid; grid-template-rows: 1fr auto; padding: 0 1.5rem; visibility: hidden; opacity: 0; transition: opacity 0.6s var(--ease), visibility 0s 0.6s;
+  background: rgb(8 22 17 / 0.84) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.bn-menu.is-open { visibility: visible; opacity: 1; transition-delay: 0s; }
+.bn-menu__viewport { position: relative; align-self: center; height: min(calc(100vh - 130px), 760px); height: min(calc(100svh - 130px), 760px); overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+.bn-menu__list { position: absolute; left: 0; right: 0; top: 0; transition: transform 0.8s var(--ease); will-change: transform; }
+.bn-menu__item { text-align: center; padding: clamp(0.2rem, 1vh, 0.8rem) 0; line-height: 1.2; transition: opacity 0.45s var(--ease); }
+.bn-menu__item[data-d="0"] { opacity: 1; }
+.bn-menu__item[data-d="1"] { opacity: 0.42; } .bn-menu__item[data-d="2"] { opacity: 0.3; } .bn-menu__item[data-d="3"], .bn-menu__item[data-d="4"], .bn-menu__item[data-d="5"], .bn-menu__item[data-d="6"] { opacity: 0.22; }
+.bn-menu__item a { display: inline-block; padding: 0.2rem 0.5rem; }
+.bn-menu__item a:focus-visible { outline: none; box-shadow: none; } /* active item is already marked by brightness + underline */
+.bn-menu__label { display: block; position: relative; padding-bottom: clamp(0.25rem, 0.9vh, 0.7rem); font-family: var(--ff-head); font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em; font-size: clamp(0.95rem, min(2.4vw + 0.3rem, 3.7vh + 0.2rem), 2.2rem); line-height: 1.15; color: #fff; }
+.bn-menu__label::after { content: ""; position: absolute; left: 50%; bottom: 0; height: 2px; width: 100%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent); transform: translateX(-50%) scaleX(0); transition: transform 0.7s var(--ease); }
+.bn-menu__item[data-d="0"] .bn-menu__label::after { transform: translateX(-50%) scaleX(1); }
+.bn-menu__sub { display: block; line-height: 1.2; font-family: var(--ff-head); font-weight: 700; font-size: clamp(0.6rem, 0.5vw + 0.5rem, 0.8rem); letter-spacing: 0.22em; text-transform: uppercase; color: #A5C26B; }
+.bn-menu__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0 1.75rem; font-family: var(--ff-head); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255 255 255 / 0.55); }
+.bn-menu__logo { background: var(--c-cream); padding: 0.4rem 0.7rem; border-radius: 10px; } .bn-menu__logo img { height: 30px; width: auto; }
+.bn-menu__links a { color: rgb(255 255 255 / 0.8); transition: color 0.3s; } .bn-menu__links a:hover, .bn-menu__links a:focus-visible { color: var(--c-lime); }
+.bn-menu__note { display: none; }
+@media (min-width: 768px) { .bn-menu { padding: 0 2.5rem; } .bn-menu__note { display: inline; } }
+
+@keyframes bn-pulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes bn-mist { to { transform: translateX(16%); } }
+@keyframes bn-fly { 0% { transform: translate(-260px, 0); } 25% { transform: translate(520px, -40px); } 50% { transform: translate(1100px, 10px); } 75% { transform: translate(1700px, -50px); } 100% { transform: translate(2300px, 0); } }
+@keyframes bn-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.3); } }
+@keyframes bn-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+
+/* start-states (only with JS + GSAP + motion allowed) */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.no-gsap) [data-bn="up"]:not(.is-done) { opacity: 0; transform: translateY(26px); }
+  html.js:not(.no-gsap) [data-bn="chrome"]:not(.is-done) { opacity: 0; }
+  html.js:not(.no-gsap) .bn-scene:not(.is-done) { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bird, .wing, .bn-mist, .bn-photo, .bn-down svg { animation: none; }
+  .bn, .bn-menu, .bn-menu__list, .bn-menu__item { transition-duration: 0.01ms; }
+}
+@media (min-width: 768px) {
+  .bn-menu-btn { top: 1.75rem; left: 1.75rem; width: 84px; height: 84px; }
+    .bn-logo { bottom: 1.75rem; } .bn-logo img { height: 46px; }
+}
