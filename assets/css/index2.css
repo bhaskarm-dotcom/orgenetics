@@ -166,7 +166,7 @@ html:not(.js) .sec-journey__line i, html.no-gsap .sec-journey__line i { transfor
 .rail-ctrl { display: flex; gap: 0.6rem; flex: none; }
 .rail-ctrl__btn { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--c-forest); color: var(--c-forest); transition: background-color 0.3s, color 0.3s; }
 .rail-ctrl__btn:hover, .rail-ctrl__btn:focus-visible { background: var(--c-forest); color: #fff; }
-.rail { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1rem 0 2rem; padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); scroll-padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
+.rail { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1rem 0 2rem; padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2)); scroll-padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2)); }
 .rail::-webkit-scrollbar { display: none; }
 .rail__track { display: flex; gap: 1.1rem; width: max-content; }
 .rail__card { --bg: var(--c-white); position: relative; isolation: isolate; overflow: hidden; flex: 0 0 clamp(280px, 27vw, 370px); min-height: 480px; padding: 2rem; border-radius: var(--radius-lg); background: var(--bg); color: var(--c-forest); scroll-snap-align: start; display: flex; flex-direction: column; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
