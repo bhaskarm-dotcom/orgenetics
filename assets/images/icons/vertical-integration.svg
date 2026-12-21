@@ -1,0 +1,24 @@
+<svg id="Group_8587" data-name="Group 8587" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="81.414" height="88" viewBox="0 0 81.414 88">
+  <style>
+    .layer{animation:lift 3.6s ease-in-out infinite}
+    .tick{transform-box:fill-box;transform-origin:center;animation:pop 3.6s ease-in-out infinite}
+    @keyframes lift{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+    @keyframes pop{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.45)}}
+    @media (prefers-reduced-motion:reduce){.layer,.tick{animation:none}}
+  </style>
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_11012" data-name="Rectangle 11012" width="81.414" height="88" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="Group_8587-2" data-name="Group 8587" clip-path="url(#clip-path)">
+    <g class="layer" style="animation-delay:0.18s"><path id="Path_36663" data-name="Path 36663" d="M40.707,399.183a1.532,1.532,0,0,1-.681-.161L.839,379.428a1.52,1.52,0,0,1,0-2.717L9.852,372.2a1.5,1.5,0,0,1,.678-.161,1.519,1.519,0,0,1,.68,2.879l-6.292,3.148,35.789,17.895L76.5,378.069,70.2,374.921a1.519,1.519,0,0,1,.679-2.878,1.506,1.506,0,0,1,.679.161l9.013,4.507a1.52,1.52,0,0,1,0,2.717L41.388,399.022a1.531,1.531,0,0,1-.681.161" transform="translate(0 -326.571)" fill="#5eb130"/></g>
+    <g class="layer" style="animation-delay:0.36s"><path id="Path_36664" data-name="Path 36664" d="M40.707,274.88a1.531,1.531,0,0,1-.681-.161L.839,255.125a1.52,1.52,0,0,1,0-2.717L9.852,247.9a1.517,1.517,0,0,1,2.04.678,1.523,1.523,0,0,1-.681,2.039l-6.292,3.148,35.789,17.895L76.5,253.766,70.2,250.618a1.519,1.519,0,1,1,1.358-2.717l9.013,4.507a1.52,1.52,0,0,1,0,2.717L41.388,274.718a1.529,1.529,0,0,1-.681.161" transform="translate(0 -217.46)" fill="#5eb130"/></g>
+    <g><path id="Path_36665" data-name="Path 36665" d="M40.707,42.228a1.53,1.53,0,0,1-.682-.161L.839,22.473a1.519,1.519,0,0,1,0-2.717L40.026.162a1.513,1.513,0,0,1,1.361,0L80.575,19.756a1.52,1.52,0,0,1,0,2.717L41.388,42.066a1.531,1.531,0,0,1-.681.161m0-3.219L76.5,21.114,40.707,3.22,4.918,21.114Z" fill="#5eb130"/></g>
+    <g class="layer" style="animation-delay:0s"><path id="Path_36666" data-name="Path 36666" d="M40.707,525.086a1.531,1.531,0,0,1-.682-.161L.839,505.331a1.52,1.52,0,0,1,0-2.717l9.013-4.506a1.5,1.5,0,0,1,.678-.161,1.519,1.519,0,0,1,.68,2.879l-6.292,3.148,35.789,17.895L76.5,503.972,70.2,500.825a1.519,1.519,0,0,1,.679-2.879,1.508,1.508,0,0,1,.679.161l9.013,4.507a1.52,1.52,0,0,1,0,2.717L41.388,524.925a1.529,1.529,0,0,1-.681.161" transform="translate(0 -437.086)" fill="#5eb130"/></g>
+    <g class="tick" style="animation-delay:0.46s"><path id="Path_36667" data-name="Path 36667" d="M485.393,279.7a1.36,1.36,0,0,1-.936-.371l-2.208-2.035a1.37,1.37,0,0,1,.944-2.365,1.359,1.359,0,0,1,.91.349l1.253,1.052,3.2-3.537a1.365,1.365,0,0,1,2.028,1.829l-4.173,4.627a1.368,1.368,0,0,1-1.015.452" transform="translate(-422.934 -239.054)" fill-rule="evenodd"/></g>
+    <g class="tick" style="animation-delay:0.64s"><path id="Path_36668" data-name="Path 36668" d="M485.393,158.414a1.36,1.36,0,0,1-.936-.371l-2.208-2.035a1.37,1.37,0,0,1,.944-2.365,1.359,1.359,0,0,1,.91.349l1.253,1.052,3.2-3.537a1.365,1.365,0,0,1,2.028,1.829l-4.173,4.627a1.368,1.368,0,0,1-1.015.451" transform="translate(-422.934 -132.594)" fill-rule="evenodd"/></g>
+    <g class="tick" style="animation-delay:0.28s"><path id="Path_36669" data-name="Path 36669" d="M485.393,398.982a1.36,1.36,0,0,1-.936-.371l-2.208-2.035a1.37,1.37,0,0,1,.944-2.365,1.359,1.359,0,0,1,.91.349l1.253,1.052,3.2-3.537a1.365,1.365,0,0,1,2.028,1.829l-4.173,4.627a1.368,1.368,0,0,1-1.015.451" transform="translate(-422.934 -343.759)" fill-rule="evenodd"/></g>
+    <g class="tick" style="animation-delay:0.1s"><path id="Path_36670" data-name="Path 36670" d="M485.393,525.347a1.36,1.36,0,0,1-.936-.371l-2.208-2.035a1.37,1.37,0,0,1,.944-2.365,1.359,1.359,0,0,1,.91.349l1.253,1.052,3.2-3.537a1.365,1.365,0,0,1,2.028,1.829l-4.173,4.627a1.368,1.368,0,0,1-1.015.451" transform="translate(-422.934 -454.679)" fill-rule="evenodd"/></g>
+  </g>
+</svg>
