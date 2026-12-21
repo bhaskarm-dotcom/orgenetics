@@ -55,6 +55,21 @@
   window.addEventListener('resize', () => { if (menu.classList.contains('is-open')) setActive(active, true); });
   setActive(0, true);
 
+  /* ---------- families rail: arrows + progress (works without GSAP) ---------- */
+  const rail = $('[data-rail]');
+  if (rail) {
+    const bar = $('[data-rail-bar]'), step = () => Math.max(260, rail.clientWidth * 0.6);
+    $('[data-rail-prev]').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    $('[data-rail-next]').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    const upd = () => {
+      const max = rail.scrollWidth - rail.clientWidth, frac = rail.clientWidth / rail.scrollWidth;
+      bar.style.width = (frac * 100) + '%';
+      bar.style.transform = `translateX(${max > 0 ? (rail.scrollLeft / max) * (1 / frac - 1) * 100 : 0}%)`;
+    };
+    rail.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  }
+  const yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
+
   /* ---------- animation guards ---------- */
   const fail = () => root.classList.add('no-gsap');
   setTimeout(() => { if (!root.classList.contains('anim-ready')) fail(); }, 4000);
